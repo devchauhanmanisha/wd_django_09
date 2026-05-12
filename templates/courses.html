@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block 'title'  %}Courses{% endblock %}
+
+{% block 'body'  %}
+<div class="container">
+<div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center;">
+<!--<table width="100%" border="2">
+    <tr style="background-color:brown;color: white;">
+        <th>Course Name</th>
+        <th>Course Price</th>
+        <th>Course Duration</th>
+        <th>Course Description</th>
+    </tr>-->
+{% for course in all_data.course_deatils %} 
+
+<div class="card" style="width: 18rem;">
+  <i class="{{course.course_icon}} card-img-top"></i>
+  <div class="card-body">
+    <h5 class="card-title">{{course.course_title | upper}}</h5>
+    <p class="card-text">{{course.course_desc | safe}}</p>
+    <a href="#" class="btn btn-primary">Go somewhere</a>
+  </div>
+</div>
+        <!--<tr style="background-color: beige;outline: thin solid">
+            <td width="20%"><i class="{{course.course_icon}}"></i>&nbsp;&nbsp;<b>{{course.course_title}}</b></td>
+            <td width="15%">{{course.course_price}}</td>
+            <td width="20%">{{course.course_duration}}</td>
+            <td>{{course.course_desc}}</td>
+        </tr>-->
+        
+{% endfor %}
+</div>
+<!--</table>-->
+</div>
+{% endblock %}

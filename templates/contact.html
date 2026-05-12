@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% load static %}
+{% block 'title' %}Home{% endblock %}
+
+{% block 'body' %}
+{{ request.path }}
+    <!--<img src="{% static 'images/1.png' %}" style="width:100px"/>
+    <h1 class="firstHeading">Contact Page</h1>
+    <h2>{{person.name}}</h2>
+    <h2>{{person.email}}</h2>
+    {% if person.age >= 18  %}
+        <h2>{{person.age}}</h2>
+    {% else %} 
+        <h2 style="color:red">Age is less than 18</h2>
+
+    {% endif %}
+    {% for c in person.contact %}
+    <h2>{{c}}</h2>
+    {% endfor %}-->
+    <div class="container">
+    <form class="row g-3" method="post">
+        {% csrf_token %}
+        <div class="col-md-6">
+            <label for="inputEmail4" class="form-label">Email</label>
+            <input type="email" class="form-control" id="inputEmail4" name="email">
+        </div>
+        <div class="col-md-6">
+            <label for="inputPassword4" class="form-label">Password</label>
+            <input type="password" class="form-control" id="inputPassword4" name="password">
+        </div>
+        <div class="col-12">
+            <label for="inputAddress" class="form-label">Address</label>
+            <input type="text" class="form-control" id="inputAddress" name="address1" placeholder="1234 Main St">
+        </div>
+        <div class="col-12">
+            <label for="inputAddress2" class="form-label">Address 2</label>
+            <input type="text" class="form-control" id="inputAddress2" name="address2" placeholder="Apartment, studio, or floor">
+        </div>
+        <div class="col-md-6">
+            <label for="inputCity" class="form-label">City</label>
+            <input type="text" class="form-control" id="inputCity" name="city">
+        </div>
+        <div class="col-md-4">
+            <label for="inputState" class="form-label">State</label>
+            <select id="inputState" name="state" class="form-select">
+            <option selected>Choose...</option>
+            <option>Delhi</option>
+            <option>UP</option>
+            <option>Mumbai</option>
+            <option>Noida</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label for="inputZip" class="form-label">Zip</label>
+            <input type="text" class="form-control" id="inputZip" name="zip">
+        </div>
+        <div class="col-12">
+            <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="gridCheck" name="check">
+            <label class="form-check-label" for="gridCheck">
+                Check me out
+            </label>
+            </div>
+        </div>
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </div>
+</form>
+</div>
+<h2>{{output.email}}</h2>
+<h2>{{output.address1}}</h2>
+
+</body>
+</html>
+
+{% endblock %}
